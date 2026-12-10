@@ -1,0 +1,18 @@
+# Environment / caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Runtime transcripts (may contain lecture content)
+sessions/
+
+# Lecture recordings need the lecturer's permission: never publish them.
+# Keep conditions.csv and your hand-written reference .txt files if you want them in the repo.
+eval/data/*.wav
+eval/data/*.mp3
+eval/data/*.m4a
+eval/data/*.mp4
+eval/data/*.flac
+eval/data/*.ogg
+eval/data/*.webm

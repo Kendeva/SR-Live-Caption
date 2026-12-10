@@ -1,0 +1,22 @@
+# Model size: tiny | base | small | medium. null = auto (small on GPU, base on CPU).
+# Override with env LCK_MODEL.
+model_size: null
+# id | en | auto (auto = choose between id and en only). Override with env LCK_LANGUAGE.
+language: auto
+beam_size: 1            # 1 = greedy, fastest; raise for accuracy at the cost of latency
+use_glossary_prompt: true
+vad:
+  enabled: true         # faster-whisper built-in Silero VAD inside every decode
+  min_silence_ms: 500
+# Hallucination guards: drop segments that look like noise decoded as speech.
+max_tokens_per_second: 12   # decode token cap = this x buffer seconds + 16 (prevents decode loops)
+compression_ratio_threshold: 2.4   # segments more repetitive than this are a decoding loop: dropped
+no_speech_threshold: 0.6
+min_avg_logprob: -1.0
+stream:
+  chunk_s: 0.5          # size of audio chunks used by the replay tools
+  min_interval_s: 1.0   # minimum new audio between two decodes
+  trim_at_s: 15.0       # trim buffer up to last confirmed word once longer than this
+  max_buffer_s: 25.0    # hard cap (Whisper window is 30 s): force-confirm and drop
+  silence_flush_s: 1.0  # this much trailing silence ends a phrase: confirm everything
+  silence_rms: 0.008    # RMS (float -1..1) below which audio counts as silence

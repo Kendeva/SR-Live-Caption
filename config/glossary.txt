@@ -1,0 +1,33 @@
+# Domain vocabulary. One term per line. Used as the decoder's initial_prompt and to tag
+# technical-term errors in eval/error_analysis.py. Edit it to match YOUR lecture topics.
+machine learning
+deep learning
+neural network
+backpropagation
+gradient descent
+overfitting
+underfitting
+spectrogram
+speech recognition
+word error rate
+WER
+transformer
+embedding
+dataset
+algorithm
+database
+API
+# english-only: extra English words used ONLY to tag errors as "english" (not in the prompt)
+software
+hardware
+training
+testing
+loss
+function
+layer
+feature
+model
+input
+output
+server
+client

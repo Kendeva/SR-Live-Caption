@@ -1,0 +1,16 @@
+# Core dependencies. Works on CPU out of the box. Tested with Python 3.12 on Windows 11.
+faster-whisper>=1.2.1,<2
+av>=12,<17            # av>=17 breaks faster-whisper 1.2.x audio decoding
+numpy>=1.26
+PyYAML>=6
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-docx>=1.1
+jiwer>=3.0
+matplotlib>=3.8
+pytest>=8
+
+# NVIDIA GPU only (Windows/Linux): CUDA 12 runtime libraries, ~1 GB. Uncomment, then re-run
+# `pip install -r requirements.txt`. Skip on CPU-only machines (the app falls back to CPU int8).
+# nvidia-cublas-cu12
+# nvidia-cudnn-cu12==9.*
