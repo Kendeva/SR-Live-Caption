@@ -37,6 +37,7 @@ async def lifespan(_: FastAPI):
     cfg = load_config()
     state["glossary"] = load_glossary_prompt() if cfg.get("use_glossary_prompt") else None
     print("ASR engine:", eng.info)
+    print(f"Ready. Open http://localhost:{PORT} in Chrome or Edge (Ctrl+C to stop)")
     yield
 
 
@@ -169,5 +170,5 @@ app.mount("/", StaticFiles(directory=Path(__file__).parent / "static", html=True
 
 if __name__ == "__main__":
     import uvicorn
-    print(f"Open http://localhost:{PORT} in Chrome or Edge (Ctrl+C to stop)")
+    print("Loading the ASR model (the first run downloads it and can take a minute). Do not open the page before the 'Ready' line.")
     uvicorn.run(app, host="127.0.0.1", port=PORT, log_level="warning")
